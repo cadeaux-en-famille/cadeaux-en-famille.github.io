@@ -4,26 +4,26 @@
 // Each route says whether it needs a signed-in member. Screens may be async
 // (they load data first); a loading text is shown meanwhile.
 
-import { applyTranslations, t } from "./i18n.js?v=6c60e8a";
-import { h } from "./dom.js?v=6c60e8a";
-import { initApi, isSignedIn, getMe } from "./api.js?v=6c60e8a";
-import { renderWelcome } from "./screens/welcome.js?v=6c60e8a";
-import { renderHome } from "./screens/home.js?v=6c60e8a";
-import { renderMyList } from "./screens/my-list.js?v=6c60e8a";
-import { renderProfile } from "./screens/profile.js?v=6c60e8a";
-import { renderReceiver } from "./screens/receiver.js?v=6c60e8a";
-import { renderMessages } from "./screens/messages.js?v=6c60e8a";
-import { renderHistory } from "./screens/history.js?v=6c60e8a";
-import { renderBirthday } from "./screens/birthday.js?v=6c60e8a";
-import { renderHelp } from "./screens/help.js?v=6c60e8a";
-import { renderPartner } from "./screens/partner.js?v=6c60e8a";
-import { renderNotifications, unreadCount } from "./screens/notifications.js?v=6c60e8a";
-import { renderNotFound } from "./screens/not-found.js?v=6c60e8a";
-import { renderAdminEvents } from "./screens/admin/events.js?v=6c60e8a";
-import { renderAdminMembers } from "./screens/admin/members.js?v=6c60e8a";
-import { renderAdminBirthdays } from "./screens/admin/birthdays.js?v=6c60e8a";
-import { renderAdminSettings } from "./screens/admin/settings.js?v=6c60e8a";
-import { renderAdminEmails } from "./screens/admin/emails.js?v=6c60e8a";
+import { applyTranslations, t } from "./i18n.js?v=f10beed";
+import { h } from "./dom.js?v=f10beed";
+import { initApi, isSignedIn, getMe } from "./api.js?v=f10beed";
+import { renderWelcome } from "./screens/welcome.js?v=f10beed";
+import { renderHome } from "./screens/home.js?v=f10beed";
+import { renderMyList } from "./screens/my-list.js?v=f10beed";
+import { renderProfile } from "./screens/profile.js?v=f10beed";
+import { renderReceiver } from "./screens/receiver.js?v=f10beed";
+import { renderMessages } from "./screens/messages.js?v=f10beed";
+import { renderHistory } from "./screens/history.js?v=f10beed";
+import { renderBirthday } from "./screens/birthday.js?v=f10beed";
+import { renderHelp } from "./screens/help.js?v=f10beed";
+import { renderPartner } from "./screens/partner.js?v=f10beed";
+import { renderNotifications, unreadCount } from "./screens/notifications.js?v=f10beed";
+import { renderNotFound } from "./screens/not-found.js?v=f10beed";
+import { renderAdminEvents } from "./screens/admin/events.js?v=f10beed";
+import { renderAdminMembers } from "./screens/admin/members.js?v=f10beed";
+import { renderAdminBirthdays } from "./screens/admin/birthdays.js?v=f10beed";
+import { renderAdminSettings } from "./screens/admin/settings.js?v=f10beed";
+import { renderAdminEmails } from "./screens/admin/emails.js?v=f10beed";
 
 const ROUTES = {
   "/": { screen: renderWelcome, public: true },

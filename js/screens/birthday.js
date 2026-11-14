@@ -1,18 +1,20 @@
 // A birthday being prepared (route "#/birthday?id=<event>"), for its participants only:
-// the celebrated member's wish list and tastes, who takes which gift in hand or chips in
+// the celebrated member's wish list and tastes, the amount expected (per person or in
+// total, any participant may change it), who takes which gift in hand or chips in
 // (amounts visible to all participants), common gifts proposed outside the list, a
 // discussion between participants, and who takes part (chosen by the organiser).
 // The celebrated member never reaches this screen: the database hides the event from them.
 
-import { h, fill } from "../dom.js?v=6c60e8a";
-import { t, errorText } from "../i18n.js?v=6c60e8a";
-import { getMe, select, rpc, insert, update } from "../api.js?v=6c60e8a";
+import { h, fill } from "../dom.js?v=f10beed";
+import { t, errorText } from "../i18n.js?v=f10beed";
+import { getMe, select, rpc, insert, update } from "../api.js?v=f10beed";
 import {
   field, statusLine, whileBusy, confirmButton, formatEuro, formatDate, parseAmount, normaliseUrl, textOrNull,
-} from "../ui.js?v=6c60e8a";
-import { bubbles, composer } from "./messages.js?v=6c60e8a";
-import { renderNotMember } from "./not-member.js?v=6c60e8a";
-import { askIdeasBlock } from "./ideas.js?v=6c60e8a";
+  birthdayAmountText, birthdayShare,
+} from "../ui.js?v=f10beed";
+import { bubbles, composer } from "./messages.js?v=f10beed";
+import { renderNotMember } from "./not-member.js?v=f10beed";
+import { askIdeasBlock } from "./ideas.js?v=f10beed";
 
 const PROFILE_FIELDS = ["current_wishes", "interests", "sizes", "colors", "dislikes", "favorite_shops"];
 
@@ -70,7 +72,7 @@ export async function renderBirthday({ navigate, params }) {
   };
   const failed = (error) => status.show(errorText(error), "error");
 
-  const context = { me, event, names, contributions, canEdit, done, failed };
+  const context = { me, event, names, contributions, canEdit, done, failed, participantCount: participantIds.size };
   const giftByWish = new Map(gifts.filter((g) => g.wish_id).map((g) => [g.wish_id, g]));
   // Gifts of wishes since deleted or archived stay visible with the proposals.
   const otherGifts = gifts.filter((g) => !g.wish_id || !wishes.some((w) => w.id === g.wish_id));
@@ -105,9 +107,15 @@ export async function renderBirthday({ navigate, params }) {
       "ul",
       { class: "event-meta" },
       h("li", {}, t("birthday.dateLine", { date: formatDate(event.event_date) })),
-      h("li", {}, t("birthday.contributionLine", { amount: formatEuro(event.budget_eur) })),
+      h("li", {}, birthdayAmountText(event, participantIds.size)),
       total > 0 ? h("li", {}, t("birthday.totalLine", { amount: formatEuro(total) })) : null,
+      event.budget_set_by
+        ? h("li", { class: "amount-set-by" }, t("birthdayAmount.setBy", {
+            name: names.get(event.budget_set_by) ?? "?", date: formatDate(event.budget_set_at),
+          }))
+        : null,
     ),
+    canEdit ? amountEditor(event, done, failed) : null,
     h("p", { class: "lead" }, t(open ? "birthday.intro" : "birthday.closedIntro", { name: celebrated })),
     secretCard({ event, celebrated, organiser, done, failed }),
     status.element,
@@ -232,7 +240,7 @@ function giftCard(gift, context) {
 }
 
 // Who is on this gift, and what I can do about it.
-function pledgeArea({ wishId = null, gift = null }, { me, event, names, contributions, canEdit, done, failed }) {
+function pledgeArea({ wishId = null, gift = null }, { me, event, names, contributions, canEdit, done, failed, participantCount }) {
   const onGift = gift ? contributions.filter((c) => c.gift_id === gift.id) : [];
   const buyer = onGift.find((c) => c.role === "buyer");
   const helpers = onGift.filter((c) => c.role === "contributor");
@@ -274,7 +282,7 @@ function pledgeArea({ wishId = null, gift = null }, { me, event, names, contribu
       label: t("birthday.amountLabel"),
       inputmode: "decimal",
       value: current ?? "",
-      hint: t("birthday.amountHint", { amount: formatEuro(event.budget_eur) }),
+      hint: t("birthday.amountHint", { amount: formatEuro(birthdayShare(event, participantCount)) }),
     });
     const submit = h("button", { type: "submit", class: "button-primary" }, t("birthday.confirmPledge"));
     const cancel = h("button", { type: "button", class: "button-link", onclick: () => fill(area, summary, actions()) }, t("common.cancel"));
@@ -465,4 +473,70 @@ function secretCard({ event, celebrated, organiser, done, failed }) {
         })
       : null,
   );
+}
+
+// « Changer le montant »: per person or in total. The change is said in the discussion,
+// in the name of whoever made it, so the others are told (and emailed).
+function amountEditor(event, done, failed) {
+  const wrapper = h("div", { class: "amount-editor" });
+  const total = event.budget_total_eur !== null && event.budget_total_eur !== undefined;
+
+  const showButton = () => fill(wrapper, h("button", { type: "button", class: "button-link", onclick: showForm },
+    t("birthdayAmount.change")));
+
+  function showForm() {
+    const mode = field({
+      label: t("birthdayAmount.mode"),
+      kind: "select",
+      value: total ? "total" : "person",
+      options: [
+        { value: "person", label: t("birthdayAmount.modePerPerson") },
+        { value: "total", label: t("birthdayAmount.modeTotal") },
+      ],
+    });
+    const amount = field({
+      label: t("birthdayAmount.amount"),
+      inputmode: "decimal",
+      value: total ? event.budget_total_eur : event.budget_eur,
+    });
+    const submit = h("button", { type: "submit", class: "button-primary" }, t("birthdayAmount.save"));
+    fill(
+      wrapper,
+      h(
+        "form",
+        {
+          class: "card amount-form",
+          novalidate: true,
+          onsubmit: async (e) => {
+            e.preventDefault();
+            const value = parseAmount(amount.input.value);
+            if (value === null || Number.isNaN(value) || value === 0) {
+              failed({ key: "birthday.invalid_amount" });
+              return;
+            }
+            const inTotal = mode.input.value === "total";
+            try {
+              await whileBusy(submit, t("common.saving"), () =>
+                rpc("set_birthday_amount", { p_event_id: event.id, p_amount: value, p_total: inTotal }));
+            } catch (error) {
+              failed(error);
+              return;
+            }
+            const body = t(inTotal ? "birthdayAmount.messageTotal" : "birthdayAmount.messagePerPerson",
+              { amount: formatEuro(value) });
+            await insert("family_messages", { event_id: event.id, body }).catch(() => {});
+            done(t("birthdayAmount.saved"));
+          },
+        },
+        mode.element,
+        amount.element,
+        h("p", { class: "field-hint" }, t("birthdayAmount.hint")),
+        h("div", { class: "button-row" }, submit,
+          h("button", { type: "button", class: "button-link", onclick: showButton }, t("common.cancel"))),
+      ),
+    );
+  }
+
+  showButton();
+  return wrapper;
 }

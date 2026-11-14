@@ -3,11 +3,11 @@
 // active wishes and tastes (20261125000100_household_lists.sql), nothing more: not what
 // anybody plans to give them.
 
-import { h } from "../dom.js?v=6c60e8a";
-import { t } from "../i18n.js?v=6c60e8a";
-import { getMe, select } from "../api.js?v=6c60e8a";
-import { formatEuro } from "../ui.js?v=6c60e8a";
-import { renderNotMember } from "./not-member.js?v=6c60e8a";
+import { h } from "../dom.js?v=f10beed";
+import { t } from "../i18n.js?v=f10beed";
+import { getMe, select } from "../api.js?v=f10beed";
+import { formatEuro } from "../ui.js?v=f10beed";
+import { renderNotMember } from "./not-member.js?v=f10beed";
 
 const PROFILE_FIELDS = ["current_wishes", "interests", "sizes", "colors", "dislikes", "favorite_shops"];
 

@@ -2,10 +2,10 @@
 // the emails are paused (a pause forgotten in December would silently stop all mail).
 // The guard is only for display: every admin action is also checked by the database.
 
-import { h, fill } from "../../dom.js?v=6c60e8a";
-import { t } from "../../i18n.js?v=6c60e8a";
-import { getMe, select } from "../../api.js?v=6c60e8a";
-import { formatDate } from "../../ui.js?v=6c60e8a";
+import { h, fill } from "../../dom.js?v=f10beed";
+import { t } from "../../i18n.js?v=f10beed";
+import { getMe, select } from "../../api.js?v=f10beed";
+import { formatDate } from "../../ui.js?v=f10beed";
 
 export const ADMIN_TABS = [
   { path: "/admin", key: "events" },

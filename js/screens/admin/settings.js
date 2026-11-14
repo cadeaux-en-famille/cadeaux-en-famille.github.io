@@ -2,11 +2,11 @@
 // automatic draw, the (read-only) status of the email gate, and the pause switch that
 // stops every email the site sends.
 
-import { h } from "../../dom.js?v=6c60e8a";
-import { t, errorText } from "../../i18n.js?v=6c60e8a";
-import { select, update, rpc } from "../../api.js?v=6c60e8a";
-import { field, statusLine, whileBusy, parseAmount, formatDate, confirmButton } from "../../ui.js?v=6c60e8a";
-import { requireAdmin, adminShell } from "./common.js?v=6c60e8a";
+import { h } from "../../dom.js?v=f10beed";
+import { t, errorText } from "../../i18n.js?v=f10beed";
+import { select, update, rpc } from "../../api.js?v=f10beed";
+import { field, statusLine, whileBusy, parseAmount, formatDate, confirmButton } from "../../ui.js?v=f10beed";
+import { requireAdmin, adminShell } from "./common.js?v=f10beed";
 
 // Message to show once the screen is redrawn after pausing or resuming the emails.
 let flash = null;

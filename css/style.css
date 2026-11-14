@@ -664,3 +664,7 @@ code { font-size: 0.9em; padding: 0.05rem 0.3rem; margin-right: 0.3rem; backgrou
 .birthday-todo { color: var(--error); }
 .birthday-auto { margin: 0; width: 100%; font-size: 0.9rem; color: var(--text-muted); }
 .birthday-list .birthday-launch { min-height: 48px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+
+/* Birthday page: « Changer le montant » under the facts */
+.amount-editor { margin: -0.5rem 0 1rem; }
+.amount-form { margin-top: 0.75rem; }

@@ -1,8 +1,8 @@
 // Small building blocks shared by the screens: form fields, status messages,
 // busy buttons, confirmation questions and French number formatting.
 
-import { h } from "./dom.js?v=6c60e8a";
-import { t } from "./i18n.js?v=6c60e8a";
+import { h } from "./dom.js?v=f10beed";
+import { t } from "./i18n.js?v=f10beed";
 
 let fieldCounter = 0;
 
@@ -125,6 +125,23 @@ const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR"
 /** 25 -> "25,00 €" */
 export function formatEuro(value) {
   return value === null || value === undefined ? "" : euro.format(Number(value));
+}
+
+/** A birthday's amount per person: the one set, or the total shared by the participants. */
+export function birthdayShare(event, participantCount) {
+  if (event.budget_total_eur === null || event.budget_total_eur === undefined) return Number(event.budget_eur);
+  return Math.round((Number(event.budget_total_eur) / Math.max(participantCount, 1)) * 100) / 100;
+}
+
+/** « Contribution indicative : 25,00 € par personne » or « Objectif : 150,00 € au total, soit… ». */
+export function birthdayAmountText(event, participantCount) {
+  if (event.budget_total_eur === null || event.budget_total_eur === undefined) {
+    return t("birthdayAmount.perPerson", { amount: formatEuro(event.budget_eur) });
+  }
+  return t("birthdayAmount.total", {
+    amount: formatEuro(event.budget_total_eur),
+    share: formatEuro(birthdayShare(event, participantCount)),
+  });
 }
 
 /** "12,5" or "12.5" -> 12.5; "" -> null; invalid -> NaN. */

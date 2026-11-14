@@ -4,11 +4,11 @@
 //   - with the whole family  (signed, shown as "À toute la famille")
 // Opening the screen marks the messages and their notifications as read.
 
-import { h } from "../dom.js?v=6c60e8a";
-import { t, errorText } from "../i18n.js?v=6c60e8a";
-import { getMe, select, rpc, insert, update } from "../api.js?v=6c60e8a";
-import { statusLine, whileBusy, formatDateTime } from "../ui.js?v=6c60e8a";
-import { renderNotMember } from "./not-member.js?v=6c60e8a";
+import { h } from "../dom.js?v=f10beed";
+import { t, errorText } from "../i18n.js?v=f10beed";
+import { getMe, select, rpc, insert, update } from "../api.js?v=f10beed";
+import { statusLine, whileBusy, formatDateTime } from "../ui.js?v=f10beed";
+import { renderNotMember } from "./not-member.js?v=f10beed";
 
 export async function renderMessages({ navigate }) {
   const me = await getMe();

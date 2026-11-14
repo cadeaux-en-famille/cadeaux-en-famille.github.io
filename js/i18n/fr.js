@@ -99,7 +99,6 @@ export const fr = {
     birthdayMe: "Vous",
     birthdayOpen: "Voir la préparation",
     birthdayElsewhere: "En préparation (sans vous)",
-    birthdayContribution: "Contribution indicative : {amount}",
     birthdayFacts: "{count} participant(s)",
     birthdayFactsMoney: "{count} participant(s) · {amount} réunis",
     birthdayYouChose: "Vous participez : {gifts}",
@@ -461,7 +460,9 @@ export const fr = {
             "ouvre un anniversaire plus tôt (ou tout court, quand il ne s'ouvre pas tout seul), puis « Oui, lancer ».",
           "Sur une idée de sa liste, touchez « Je m'en occupe » (vous l'achetez) ou « Je participe » " +
             "(vous donnez une somme pour un cadeau commun).",
-          "Vous pouvez aussi proposer un cadeau commun et discuter avec les autres participants.",
+          "Vous pouvez aussi proposer un cadeau commun et discuter avec les autres participants. " +
+            "« Changer le montant attendu » fixe une somme par personne ou un total pour le cadeau ; " +
+            "chacun voit alors sa part.",
           "« Questions à … » : posez une question à la personne fêtée (pointure, couleur…). Elle répond sans " +
             "savoir qui demande, et tous les participants lisent la réponse. « Lui demander des idées » lui " +
             "demande de compléter sa liste.",
@@ -572,7 +573,6 @@ export const fr = {
     notFoundTitle: "Anniversaire introuvable",
     notFoundText: "Cet anniversaire n'existe pas ou vous n'y participez pas.",
     dateLine: "Le {date}",
-    contributionLine: "Contribution indicative : {amount} par personne",
     totalLine: "Déjà réuni : {amount}",
     intro:
         "On prépare la surprise de {name}, qui ne voit rien de cette page. Prenez une idée en charge, " +
@@ -649,6 +649,25 @@ export const fr = {
     makeSecretConfirm: "Oui, le rendre secret",
     madePublic: "L'anniversaire n'est plus secret.",
     madeSecret: "L'anniversaire est maintenant secret.",
+  },
+
+  // Amount expected for a birthday: per person, or a total shared by the participants.
+  birthdayAmount: {
+    perPerson: "Contribution indicative : {amount} par personne",
+    total: "Objectif : {amount} au total, soit environ {share} par personne",
+    setBy: "Montant fixé par {name} le {date}",
+    change: "Changer le montant attendu",
+    mode: "Montant attendu",
+    modePerPerson: "Par personne",
+    modeTotal: "Au total",
+    amount: "Montant (€)",
+    hint: "Tous les participants voient ce montant et peuvent le changer ; un message le signale dans la discussion.",
+    save: "Enregistrer le montant",
+    saved: "Montant enregistré.",
+    messagePerPerson: "J'ai changé le montant attendu : {amount} par personne.",
+    messageTotal: "J'ai changé le montant attendu : {amount} au total.",
+    email: "{amount} par personne",
+    emailTotal: "{amount} au total",
   },
 
   admin: {
@@ -840,7 +859,6 @@ export const fr = {
       listTitle: "Anniversaires",
       none: "Aucun anniversaire en préparation ni passé pour l'instant.",
       hiddenHint: "Votre anniversaire et celui de votre conjoint n'apparaissent pas ici : c'est une surprise pour vous aussi.",
-      contributionLine: "Contribution indicative : {amount}",
       participantsLine: "{count} participant(s)",
       launchedBy: "Lancé par {name}",
       automatic: "Ouvert automatiquement",

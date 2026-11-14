@@ -3,11 +3,11 @@
 // Events still running only link to the home screen: their draw is never revealed here.
 // Birthdays I prepared link to their page; my own past birthdays say who took part.
 
-import { h } from "../dom.js?v=6c60e8a";
-import { t } from "../i18n.js?v=6c60e8a";
-import { getMe, select, rpc } from "../api.js?v=6c60e8a";
-import { formatEuro, formatDate } from "../ui.js?v=6c60e8a";
-import { renderNotMember } from "./not-member.js?v=6c60e8a";
+import { h } from "../dom.js?v=f10beed";
+import { t } from "../i18n.js?v=f10beed";
+import { getMe, select, rpc } from "../api.js?v=f10beed";
+import { formatEuro, formatDate } from "../ui.js?v=f10beed";
+import { renderNotMember } from "./not-member.js?v=f10beed";
 
 export async function renderHistory() {
   const me = await getMe();

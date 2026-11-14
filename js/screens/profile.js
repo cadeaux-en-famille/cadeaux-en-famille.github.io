@@ -1,11 +1,11 @@
 // "Mon profil" (route "#/profile"): display name and notification preferences.
 // Each preference is saved as soon as its box is ticked or unticked.
 
-import { h } from "../dom.js?v=6c60e8a";
-import { t, errorText } from "../i18n.js?v=6c60e8a";
-import { getMe, select, update, signOut } from "../api.js?v=6c60e8a";
-import { field, statusLine, whileBusy } from "../ui.js?v=6c60e8a";
-import { renderNotMember } from "./not-member.js?v=6c60e8a";
+import { h } from "../dom.js?v=f10beed";
+import { t, errorText } from "../i18n.js?v=f10beed";
+import { getMe, select, update, signOut } from "../api.js?v=f10beed";
+import { field, statusLine, whileBusy } from "../ui.js?v=f10beed";
+import { renderNotMember } from "./not-member.js?v=f10beed";
 
 export async function renderProfile({ navigate }) {
   const me = await getMe();

@@ -9,11 +9,11 @@
 //   - draw already seen                -> receiver's name and link to their list
 // The receiver is only fetched (get_my_draws) when the member asks to see it.
 
-import { h, fill } from "../dom.js?v=6c60e8a";
-import { t, errorText } from "../i18n.js?v=6c60e8a";
-import { getMe, select, rpc } from "../api.js?v=6c60e8a";
-import { field, statusLine, confirmButton, formatEuro, formatDate, formatBirthday } from "../ui.js?v=6c60e8a";
-import { renderNotMember } from "./not-member.js?v=6c60e8a";
+import { h, fill } from "../dom.js?v=f10beed";
+import { t, errorText } from "../i18n.js?v=f10beed";
+import { getMe, select, rpc } from "../api.js?v=f10beed";
+import { field, statusLine, confirmButton, formatEuro, formatDate, formatBirthday, birthdayAmountText } from "../ui.js?v=f10beed";
+import { renderNotMember } from "./not-member.js?v=f10beed";
 
 export async function renderHome({ navigate }) {
   const me = await getMe();
@@ -203,7 +203,7 @@ async function birthdayCards(me, birthdays) {
   if (ids.length === 0) return [];
   const among = `event_id=in.(${ids.join(",")})`;
   const [events, participants, contributions, gifts] = await Promise.all([
-    select("events", `select=id,title,event_date,budget_eur&id=in.(${ids.join(",")})`),
+    select("events", `select=id,title,event_date,budget_eur,budget_total_eur&id=in.(${ids.join(",")})`),
     select("participants", `select=event_id&${among}`),
     select("birthday_contributions", `select=event_id,gift_id,member_id,amount_eur&${among}`),
     select("birthday_gifts", `select=id,title&${among}`),
@@ -225,7 +225,7 @@ async function birthdayCards(me, birthdays) {
           "ul",
           { class: "event-meta" },
           h("li", {}, t("home.eventDate", { date: formatDate(event.event_date) })),
-          h("li", {}, t("home.birthdayContribution", { amount: formatEuro(event.budget_eur) })),
+          h("li", {}, birthdayAmountText(event, count)),
           h("li", {}, total > 0
             ? t("home.birthdayFactsMoney", { count, amount: formatEuro(total) })
             : t("home.birthdayFacts", { count })),

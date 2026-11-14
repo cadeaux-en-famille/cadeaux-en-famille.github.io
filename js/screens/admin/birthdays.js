@@ -4,11 +4,13 @@
 // being prepared or past: change their date or contribution, cancel one, open its page to choose the
 // participants. The database hides the administrator's own birthday and his partner's.
 
-import { h, fill } from "../../dom.js?v=6c60e8a";
-import { t, errorText } from "../../i18n.js?v=6c60e8a";
-import { select, update, remove, rpc } from "../../api.js?v=6c60e8a";
-import { field, statusLine, whileBusy, confirmButton, formatEuro, formatDate, parseAmount } from "../../ui.js?v=6c60e8a";
-import { requireAdmin, adminShell } from "./common.js?v=6c60e8a";
+import { h, fill } from "../../dom.js?v=f10beed";
+import { t, errorText } from "../../i18n.js?v=f10beed";
+import { select, update, remove, rpc } from "../../api.js?v=f10beed";
+import {
+  field, statusLine, whileBusy, confirmButton, formatDate, parseAmount, birthdayAmountText,
+} from "../../ui.js?v=f10beed";
+import { requireAdmin, adminShell } from "./common.js?v=f10beed";
 
 let flash = null;
 
@@ -161,7 +163,7 @@ function birthdayCard(event, { names, participants, done }) {
         "ul",
         { class: "event-meta" },
         h("li", {}, t("admin.events.dateLine", { date: formatDate(event.event_date) })),
-        h("li", {}, t("admin.birthdays.contributionLine", { amount: formatEuro(event.budget_eur) })),
+        h("li", {}, birthdayAmountText(event, count)),
         h("li", {}, t("admin.birthdays.participantsLine", { count })),
         h("li", {}, t(event.birthday_secret ? "admin.birthdays.secretLine" : "admin.birthdays.publicLine")),
         h("li", {}, event.launched_by
@@ -212,7 +214,19 @@ function birthdayCard(event, { names, participants, done }) {
   function showEdit() {
     const formStatus = statusLine();
     const dateField = field({ label: t("admin.events.date"), kind: "date", value: event.event_date });
-    const amountField = field({ label: t("admin.birthdays.contribution"), inputmode: "decimal", value: event.budget_eur });
+    const inTotal = event.budget_total_eur !== null && event.budget_total_eur !== undefined;
+    const modeField = field({
+      label: t("birthdayAmount.mode"),
+      kind: "select",
+      value: inTotal ? "total" : "person",
+      options: [
+        { value: "person", label: t("birthdayAmount.modePerPerson") },
+        { value: "total", label: t("birthdayAmount.modeTotal") },
+      ],
+    });
+    const amountField = field({
+      label: t("birthdayAmount.amount"), inputmode: "decimal", value: inTotal ? event.budget_total_eur : event.budget_eur,
+    });
     const submit = h("button", { type: "submit", class: "button-primary" }, t("admin.events.save"));
     fill(
       card,
@@ -222,13 +236,22 @@ function birthdayCard(event, { names, participants, done }) {
           novalidate: true,
           onsubmit: async (e) => {
             e.preventDefault();
-            const values = { event_date: dateField.input.value, budget_eur: parseAmount(amountField.input.value) };
-            if (!values.event_date) return formStatus.show(t("admin.events.invalidDate"), "error");
-            if (values.budget_eur === null || Number.isNaN(values.budget_eur)) {
+            const date = dateField.input.value;
+            const amount = parseAmount(amountField.input.value);
+            const total = modeField.input.value === "total";
+            if (!date) return formStatus.show(t("admin.events.invalidDate"), "error");
+            if (amount === null || Number.isNaN(amount) || amount === 0) {
               return formStatus.show(t("admin.birthdays.invalidContribution"), "error");
             }
+            const amountChanged = total !== inTotal
+              || amount !== Number(inTotal ? event.budget_total_eur : event.budget_eur);
             try {
-              await whileBusy(submit, t("common.saving"), () => update("events", `id=eq.${event.id}`, values));
+              await whileBusy(submit, t("common.saving"), async () => {
+                if (date !== event.event_date) await update("events", `id=eq.${event.id}`, { event_date: date });
+                if (amountChanged) {
+                  await rpc("set_birthday_amount", { p_event_id: event.id, p_amount: amount, p_total: total });
+                }
+              });
               done(t("admin.events.saved"));
             } catch (error) {
               formStatus.show(errorText(error), "error");
@@ -237,7 +260,8 @@ function birthdayCard(event, { names, participants, done }) {
           },
         },
         h("h2", {}, event.title),
-        h("div", { class: "field-row" }, dateField.element, amountField.element),
+        dateField.element,
+        h("div", { class: "field-row" }, modeField.element, amountField.element),
         h("div", { class: "button-row" }, submit,
           h("button", { type: "button", class: "button-link", onclick: showView }, t("common.cancel"))),
         formStatus.element,
