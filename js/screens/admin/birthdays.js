@@ -4,13 +4,13 @@
 // being prepared or past: change their date or contribution, cancel one, open its page to choose the
 // participants. The database hides the administrator's own birthday and his partner's.
 
-import { h, fill } from "../../dom.js?v=f10beed";
-import { t, errorText } from "../../i18n.js?v=f10beed";
-import { select, update, remove, rpc } from "../../api.js?v=f10beed";
+import { h, fill } from "../../dom.js?v=85bff94";
+import { t, errorText } from "../../i18n.js?v=85bff94";
+import { select, update, remove, rpc } from "../../api.js?v=85bff94";
 import {
   field, statusLine, whileBusy, confirmButton, formatDate, parseAmount, birthdayAmountText,
-} from "../../ui.js?v=f10beed";
-import { requireAdmin, adminShell } from "./common.js?v=f10beed";
+} from "../../ui.js?v=85bff94";
+import { requireAdmin, adminShell } from "./common.js?v=85bff94";
 
 let flash = null;
 

@@ -6,9 +6,9 @@
 // Texts live in fr.js under "help"; this file only knows the order of the sections and
 // their pictures.
 
-import { h } from "../dom.js?v=f10beed";
-import { t } from "../i18n.js?v=f10beed";
-import { isSignedIn } from "../api.js?v=f10beed";
+import { h } from "../dom.js?v=85bff94";
+import { t } from "../i18n.js?v=85bff94";
+import { isSignedIn } from "../api.js?v=85bff94";
 
 // Section id -> pictures (file names in site/help/), in reading order.
 export const HELP_SECTIONS = [
@@ -18,6 +18,7 @@ export const HELP_SECTIONS = [
   { id: "tirage", images: ["tirage-declaration.jpg", "tirage.jpg"] },
   { id: "messages", images: ["messages.jpg"] },
   { id: "anniversaires", images: ["anniversaire-accueil.jpg", "anniversaire.jpg"] },
+  { id: "revelation", images: ["revelation.jpg"] },
   { id: "notifications", images: ["notifications.jpg"] },
 ];
 

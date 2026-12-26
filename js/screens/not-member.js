@@ -1,7 +1,7 @@
 // Shown to a signed-in account that is not linked to an active family member.
 
-import { h } from "../dom.js?v=f10beed";
-import { t } from "../i18n.js?v=f10beed";
+import { h } from "../dom.js?v=85bff94";
+import { t } from "../i18n.js?v=85bff94";
 
 export function renderNotMember() {
   return h(

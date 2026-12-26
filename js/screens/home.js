@@ -9,11 +9,11 @@
 //   - draw already seen                -> receiver's name and link to their list
 // The receiver is only fetched (get_my_draws) when the member asks to see it.
 
-import { h, fill } from "../dom.js?v=f10beed";
-import { t, errorText } from "../i18n.js?v=f10beed";
-import { getMe, select, rpc } from "../api.js?v=f10beed";
-import { field, statusLine, confirmButton, formatEuro, formatDate, formatBirthday, birthdayAmountText } from "../ui.js?v=f10beed";
-import { renderNotMember } from "./not-member.js?v=f10beed";
+import { h, fill } from "../dom.js?v=85bff94";
+import { t, errorText } from "../i18n.js?v=85bff94";
+import { getMe, select, rpc } from "../api.js?v=85bff94";
+import { field, statusLine, confirmButton, formatEuro, formatDate, formatBirthday, birthdayAmountText } from "../ui.js?v=85bff94";
+import { renderNotMember } from "./not-member.js?v=85bff94";
 
 export async function renderHome({ navigate }) {
   const me = await getMe();

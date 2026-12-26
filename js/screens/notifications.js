@@ -1,15 +1,16 @@
 // "Notifications" (route "#/notifications"): what the bell counts. Texts come from
 // i18n/fr.js (notifications.<kind>.text); a click opens the matching screen.
 
-import { h } from "../dom.js?v=f10beed";
-import { t, errorText } from "../i18n.js?v=f10beed";
-import { select, update } from "../api.js?v=f10beed";
-import { statusLine, formatDateTime } from "../ui.js?v=f10beed";
+import { h } from "../dom.js?v=85bff94";
+import { t, errorText } from "../i18n.js?v=85bff94";
+import { select, update } from "../api.js?v=85bff94";
+import { statusLine, formatDateTime } from "../ui.js?v=85bff94";
 
 const LINKS = {
   private_message: "/messages",
   family_message: "/messages",
   birthday_message: "/home",
+  christmas_reveal: "/history",
   receiver_list_changed: "/receiver",
   draw_opened: "/home",
   wishlist_reminder: "/my-list",

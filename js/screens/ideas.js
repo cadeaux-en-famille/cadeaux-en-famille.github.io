@@ -2,10 +2,10 @@
 // birthday page. Shows when ideas were last asked for and, at most once every 7 days
 // (the database checks it too), sends an anonymous request to the person.
 
-import { h } from "../dom.js?v=f10beed";
-import { t, errorText } from "../i18n.js?v=f10beed";
-import { rpc } from "../api.js?v=f10beed";
-import { confirmButton, formatDate } from "../ui.js?v=f10beed";
+import { h } from "../dom.js?v=85bff94";
+import { t, errorText } from "../i18n.js?v=85bff94";
+import { rpc } from "../api.js?v=85bff94";
+import { confirmButton, formatDate } from "../ui.js?v=85bff94";
 
 const DAYS_BETWEEN = 7;
 

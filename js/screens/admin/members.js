@@ -8,13 +8,13 @@
 // (scripts/sync-accounts.mjs): the site never holds the key needed to change it.
 // Every rule (couples, nobody leaving during a draw...) is checked by the database.
 
-import { h, fill } from "../../dom.js?v=f10beed";
-import { t, errorText } from "../../i18n.js?v=f10beed";
-import { select, insert, update, rpc } from "../../api.js?v=f10beed";
+import { h, fill } from "../../dom.js?v=85bff94";
+import { t, errorText } from "../../i18n.js?v=85bff94";
+import { select, insert, update, rpc } from "../../api.js?v=85bff94";
 import {
   field, statusLine, confirmButton, whileBusy, formatDate, formatDateTime, formatBirthday, textOrNull,
-} from "../../ui.js?v=f10beed";
-import { requireAdmin, adminShell } from "./common.js?v=f10beed";
+} from "../../ui.js?v=85bff94";
+import { requireAdmin, adminShell } from "./common.js?v=85bff94";
 
 const NEW_HOUSEHOLD = "new";
 

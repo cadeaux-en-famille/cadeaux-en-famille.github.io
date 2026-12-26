@@ -1,7 +1,7 @@
 // Shown for any unknown route.
 
-import { h } from "../dom.js?v=f10beed";
-import { t } from "../i18n.js?v=f10beed";
+import { h } from "../dom.js?v=85bff94";
+import { t } from "../i18n.js?v=85bff94";
 
 export function renderNotFound() {
   return h(

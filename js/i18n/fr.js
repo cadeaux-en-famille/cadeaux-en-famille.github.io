@@ -349,6 +349,11 @@ export const fr = {
       hint: "La personne dont je prépare l'anniversaire a répondu à une question.",
       text: "La personne fêtée a répondu à une question.",
     },
+    christmas_reveal: {
+      label: "Révélation de Noël",
+      hint: "Le 26 décembre, qui était le Père Noël de qui.",
+      text: "Noël est passé : découvrez qui était le Père Noël de qui !",
+    },
     news: {
       label: "Plusieurs nouveautés à la fois",
       hint: "Un seul email quand plusieurs nouveautés arrivent en même temps.",
@@ -474,6 +479,17 @@ export const fr = {
         tip:
             "La personne fêtée ne voit ni les participants, ni les cadeaux, ni votre discussion. Si l'anniversaire " +
             "est « secret », les demandes d'idées et les questions ne parlent même pas de son anniversaire.",
+      },
+      revelation: {
+        title: "Le 26 décembre : la ronde des cadeaux",
+        steps: [
+          "Le lendemain de Noël, tout le monde reçoit un email : qui était le Père Noël de qui, en image.",
+          "Chaque flèche part d'un Père Noël vers la personne qu'il a gâtée. Si le tirage a formé " +
+            "plusieurs boucles, chacune a son cercle.",
+          "La même image reste dans « Historique », avec la liste si vous préférez la lire.",
+        ],
+        alt: ["« Historique » : la ronde des cadeaux d'un Noël passé."],
+        tip: "Avant le 26 décembre, personne ne voit les tirages des autres, pas même l'administrateur.",
       },
       notifications: {
         title: "Mes emails et notifications",
@@ -649,6 +665,25 @@ export const fr = {
     makeSecretConfirm: "Oui, le rendre secret",
     madePublic: "L'anniversaire n'est plus secret.",
     madeSecret: "L'anniversaire est maintenant secret.",
+  },
+
+  // Christmas reveal (26 December): « la ronde des cadeaux », email and Historique.
+  reveal: {
+    title: "Noël {year} : qui était le Père Noël de qui ?",
+    subtitle: "Chaque flèche part d'un Père Noël vers la personne qu'il a gâtée",
+    footerOne: "Le tirage a formé une seule grande boucle",
+    footerMany: "Le tirage a formé {count} boucles",
+    footerIncomplete: "Une partie du tirage n'a pas été déclarée sur le site",
+    unknown: "?",
+    alone: "Sans tirage connu :",
+    historyTitle: "Qui offrait à qui",
+    showList: "Voir la liste",
+    alt: "La ronde des cadeaux de {title} : chaque flèche va d'un Père Noël à la personne qu'il a gâtée.",
+    imageMissing: "(L'image n'a pas pu être jointe : voici la liste.)",
+    // The administrator's test (Send emails > « Send me a test of the reveal email »).
+    testSubject: "[Essai] {subject}",
+    testNote: "Ceci est un essai, avec une famille imaginaire. Le vrai email partira à toute la famille.",
+    testFamily: ["Claire", "Léa", "Tom", "Paul", "Hugo", "Mamie Jeanne", "Louise", "Arthur"],
   },
 
   // Amount expected for a birthday: per person, or a total shared by the participants.
@@ -943,6 +978,7 @@ export const fr = {
         date_limite: "25 novembre 2027",
         lien: "https://cadeaux-en-famille.github.io",
         resume: "- 2 nouveaux messages personnels\n- 1 message à toute la famille",
+        paires: "Camille → Louis\nLouis → Jeanne\nJeanne → Camille",
       },
     },
   },
@@ -963,6 +999,7 @@ export const fr = {
     ideas_requested: "- Quelqu'un qui te prépare un cadeau aimerait quelques idées",
     ideas_requested_secret: "- Un membre de la famille aimerait quelques idées pour toi",
     family_question: "- {count} question(s) de la famille pour toi",
+    christmas_reveal: "- Noël est passé : découvre qui était le Père Noël de qui",
   },
 
   // Default email texts, used until the admin saves his own version.
@@ -1056,6 +1093,13 @@ export const fr = {
       body:
         "Bonjour {prenom},\n\nLa personne fêtée a répondu à une question sur la page de l'anniversaire.\n\n{lien}",
     },
+    christmas_reveal: {
+      subject: "{evenement} : qui était le Père Noël de qui ?",
+      body:
+        "Bonjour {prenom},\n\nNoël est passé : voici qui était le Père Noël de qui ! Sur l'image, chaque " +
+        "flèche va d'un Père Noël à la personne qu'il a gâtée.\n\n{paires}\n\n" +
+        "Tu retrouveras cette ronde dans l'Historique du site : {lien}/#/history\n\nJoyeuses fêtes !",
+    },
     news: {
       subject: "Du nouveau sur le site des cadeaux",
       body: "Bonjour {prenom},\n\nVoici ce qui t'attend sur le site :\n\n{resume}\n\n{lien}",
@@ -1138,6 +1182,7 @@ export const fr = {
       receiver_is_partner: "Vous ne pouvez pas déclarer votre conjoint.",
       already_declared: "Vous avez déjà fait votre déclaration.",
       receiver_taken: "Cette personne a déjà été choisie par quelqu'un d'autre.",
+      not_revealed: "Ce tirage n'a pas encore été révélé.",
       event_has_draws:
         "Cet événement contient déjà des tirages ou des déclarations : il ne peut plus être supprimé. " +
         "Rechargez la page pour voir son état actuel.",

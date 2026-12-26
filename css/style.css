@@ -668,3 +668,11 @@ code { font-size: 0.9em; padding: 0.05rem 0.3rem; margin-right: 0.3rem; backgrou
 /* Birthday page: « Changer le montant » under the facts */
 .amount-editor { margin: -0.5rem 0 1rem; }
 .amount-form { margin-top: 0.75rem; }
+
+/* Historique: « la ronde des cadeaux » of a revealed Christmas (its own light paper) */
+.reveal { margin-top: 1rem; }
+.reveal h3 { margin: 0 0 0.5rem; }
+.reveal-figure { margin: 0; }
+.reveal-figure svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.reveal-list summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--accent); }
+.reveal-list ul { margin: 0; padding-left: 1.1rem; }

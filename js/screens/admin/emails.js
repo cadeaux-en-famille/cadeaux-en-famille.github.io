@@ -1,14 +1,15 @@
 // Admin > Modèles d'emails (route "#/admin/emails"): edit the subject and text of each
 // notification email, with a live preview. Until the admin saves a version, the default
 // texts of i18n/fr.js (emailDefaults) are used.
-// Templates only accept the variables below: none of them gives access to draw results.
+// Templates only accept the variables below: none of them gives access to a draw in
+// progress ({paires} is filled only in the reveal of a Christmas, after 26 December).
 
-import { h } from "../../dom.js?v=f10beed";
-import { t, errorText } from "../../i18n.js?v=f10beed";
-import { select, insert, update, remove, rpc } from "../../api.js?v=f10beed";
-import { field, statusLine, whileBusy, confirmButton } from "../../ui.js?v=f10beed";
-import { requireAdmin, adminShell } from "./common.js?v=f10beed";
-import { TEMPLATE_VARIABLES, renderTemplate } from "../../email-template.js?v=f10beed";
+import { h } from "../../dom.js?v=85bff94";
+import { t, errorText } from "../../i18n.js?v=85bff94";
+import { select, insert, update, remove, rpc } from "../../api.js?v=85bff94";
+import { field, statusLine, whileBusy, confirmButton } from "../../ui.js?v=85bff94";
+import { requireAdmin, adminShell } from "./common.js?v=85bff94";
+import { TEMPLATE_VARIABLES, renderTemplate } from "../../email-template.js?v=85bff94";
 
 
 export async function renderAdminEmails() {
